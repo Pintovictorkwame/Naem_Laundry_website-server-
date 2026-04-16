@@ -1,0 +1,57 @@
+### Admin signup 
+POST http://localhost:3000/admin/admin/signup
+Content-Type: application/json
+
+{
+  "name": "Test Admin",
+  "email": "admin@example.com",
+  "password": "s3cr3tPass!"
+}
+
+### Admin login 
+POST http://localhost:3000/admin/admin/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "s3cr3tPass!"
+}
+
+
+### Submit order
+POST http://localhost:3000/orders/submit
+Content-Type: application/json
+
+{
+  "name": "Test client 3",
+  "phoneNumber": "0123456789",
+  "location": "legon",
+  "locationDetail": "jubilee",
+  "roomNumber": "w13",
+  "basketSize": "medium",
+  "price": 15,
+  "transID": "TXN123456"
+}
+
+### View all orders
+GET http://localhost:3000/orders/view/all
+
+### View single order (replace 1 with actual id)
+GET http://localhost:3000/orders/view/1
+
+### View  orders by status
+GET http://localhost:3000/orders/view/status/pending
+
+### Accept order 
+GET http://localhost:3000/orders/acceptOrder/3
+Authorization: Bearer 
+### Complete order
+GET http://localhost:3000/orders/completeOrder/3
+Authorization: Bearer 
+
+### Delete completed orders (requires token)
+DELETE http://localhost:3000/orders/delete/completed
+Authorization: Bearer 
+### Delete a single order by id (requires token)
+DELETE http://localhost:3000/orders/delete/1
+Authorization: Bearer 
